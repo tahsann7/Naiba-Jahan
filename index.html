@@ -287,11 +287,9 @@
       border-radius: 28px;
       padding: clamp(28px, 6vw, 62px);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      opacity: 1;
+      transform: translateY(0);
     }
-    .letter-section.visible { opacity: 1; transform: translateY(0); }
 
     .seal {
       width: 54px;
@@ -399,7 +397,7 @@
     <div class="eyebrow">Since August 19 • Welcome 2027</div>
     <h1>Happy New Year, Nabu</h1>
     <p class="hero-sub">
-      A little look back at us—every hug, every chaos moment, and every reason I'm grateful for you—before we step into 2027.
+      A little look back at us, every hug, every chaos moment, and every reason I'm grateful for you, before we step into 2027.
     </p>
     <button class="cta-btn" id="openMemoriesBtn" type="button">Open Our Memories</button>
   </header>
@@ -427,7 +425,7 @@
       <button class="cta-btn" id="nextReminderBtn" type="button">Next Little Note</button>
     </section>
 
-    <section class="letter-section" id="finalLetter">
+    <section class="letter-section visible" id="finalLetter">
       <div class="seal">♥</div>
       <h2 class="letter-title">to my naiba, my favourite girl, happy new year.</h2>
       <div class="letter-body">
@@ -496,32 +494,32 @@
       {
         src: "photo1.jpg.JPG", tilt: "-2.2deg", date: "August 19",
         caption: "The day we finally came back home to each other.",
-        letter: "I still remember how it felt to finally hug you again after so many days apart. Making it official that day wasn't just a fresh start—it felt like finally breathing again. Even after everything we went through before, having you right there in front of me made every single second worth it."
+        letter: "I still remember how it felt to finally hug you again after so many days apart. Making it official that day wasn't just a fresh start, it felt like finally breathing again. Even after everything we went through before, having you right there in front of me made every single second worth it."
       },
       {
         src: "photo2.jpg.JPG", tilt: "1.8deg", date: "Our Favorite Hideout",
         caption: "Just us finding time to be together.",
-        letter: "This is still one of my absolute favorite pictures of us. I love how it turned out with the flash, and even more, I love that we made that time just for each other—going all the way to our friend's house just so we could actually hold each other and exist in our own little world for a while."
+        letter: "This is still one of my absolute favorite pictures of us. I love how it turned out with the flash, and even more, I love that we made that time just for each other, going all the way to our friend's house just so we could actually hold each other and exist in our own little world for a while."
       },
       {
         src: "photo3.jpg.JPG", tilt: "-1.5deg", date: "Students' Day",
-        caption: "Teaching bratty kids & taking care of my favorite teacher.",
+        caption: "Teaching bratty kids and taking care of my favorite teacher.",
         letter: "First of all, we really rocked the mustache filter. Second, I'm still mad those kids gave you a sore throat and a headache that day, because I hate seeing you in pain. Getting to massage your head and take care of you afterwards made the whole hectic day worth it. (Promise I'll always have your back when you're tired or got gola betha.)"
       },
       {
         src: "photo4.jpg.jpg", tilt: "2.4deg", date: "Super Cup 2026",
-        caption: "My lucky charm & our very first photobooth.",
-        letter: "You were literally the reason I made it to my first interschool final. You looked and smelled so ridiculously good that day—and honestly, I wish we could've just hugged and kissed right there in front of everyone after the match like they do in other countries. Until then, I'm keeping this photobooth strip forever."
+        caption: "My lucky charm and our very first photobooth.",
+        letter: "You were literally the reason I made it to my first interschool final. You looked and smelled so ridiculously good that day, and honestly, I wish we could've just hugged and kissed right there in front of everyone after the match like they do in other countries. Until then, I'm keeping this photobooth strip forever."
       },
       {
         src: "photo5.jpg.JPG", tilt: "-2deg", date: "Duke of Edinburgh",
         caption: "Totally just my \"stepsister\" (sure, sir).",
-        letter: "Even though we were separated and had to act safe because Saifulla sir was suspecting us, every tiny chance we got to talk and prem made my whole trip. I'm still really sorry for rushing out of my house and forgetting your plate—and for getting you onek boka from sir because of it. Next time, I'm taking care of you properly and making sure you eat first, no matter what."
+        letter: "Even though we were separated and had to act safe because Saifulla sir was suspecting us, every tiny chance we got to talk and prem made my whole trip. I'm still really sorry for rushing out of my house and forgetting your plate, and for getting you onek boka from sir because of it. Next time, I'm taking care of you properly and making sure you eat first, no matter what."
       },
       {
         src: "photo6.jpg.JPG", tilt: "1.6deg", date: "Heather's Day",
         caption: "You got my jacket, I got the best night.",
-        letter: "Hanging out at Centrepoint till it got dark, going to Chik Chik, and giving you my jacket for Heather's Day—this entire evening was honestly one of my favorite memories of the whole year. I love seeing you in black and wine red, and I love being your safe place. Just one thing: after that night, I seriously hate the idea of you riding a rickshaw alone. Please always let me know you're safe, Nabu."
+        letter: "Hanging out at Centrepoint till it got dark, going to Chik Chik, and giving you my jacket for Heather's Day, this entire evening was honestly one of my favorite memories of the whole year. I love seeing you in black and wine red, and I love being your safe place. Just one thing: after that night, I seriously hate the idea of you riding a rickshaw alone. Please always let me know you're safe, Nabu."
       }
     ];
 
@@ -530,9 +528,9 @@
       "Thank you for dropping everything to comfort me whenever I'm sick, crying, or having a rough day.",
       "When you're laughing and in your jolliest mood around me, I finally feel like I'm doing something right.",
       "I'm not disappearing when things get hard anymore. I'm staying, talking it out, and choosing you.",
-      "Reminder: You're wanted, you're appreciated, and you're my priority—never doubt that.",
+      "Reminder: You're wanted, you're appreciated, and you're my priority, never doubt that.",
       "One call from you and I'll pick up. And if you just need a hug, I'll come find you.",
-      "Never going to bed with a heavy heart, and always saying goodnight—that's our promise.",
+      "Never going to bed with a heavy heart, and always saying goodnight, that's our promise.",
       "Still waiting for my hair to grow so we can finally film all those trends and go on all our 2027 dates."
     ];
 
@@ -588,7 +586,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.05 });
 
     document.querySelectorAll(".polaroid, .letter-section").forEach((el) => observer.observe(el));
 
@@ -627,7 +625,6 @@
       }
     });
 
-    // Stars Canvas
     const starCanvas = document.getElementById("starCanvas");
     const sCtx = starCanvas.getContext("2d");
     let stars = [];
@@ -661,7 +658,6 @@
     };
     drawStars();
 
-    // Fireworks Finale Canvas
     const fwCanvas = document.getElementById("fireworksCanvas");
     const fCtx = fwCanvas.getContext("2d");
     let particles = [];
