@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Nabu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #090d1a;
+      --bg-mid: #16142b;
+      --gold: #f3cf8b;
+      --gold-soft: rgba(243, 207, 139, 0.35);
+      --blush: #f7c6d0;
+      --cream: #fbf5ec;
+      --text-muted: rgba(251, 245, 236, 0.78);
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1b1836 0%, var(--bg-deep) 55%, #05070f 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    #starCanvas, #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #starCanvas { z-index: 0; }
+    #fireworksCanvas { z-index: 60; }
+
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 40;
+      background: rgba(15, 19, 36, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-soft);
+      color: var(--cream);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(243, 207, 139, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 45;
+      background: rgba(20, 23, 41, 0.94);
+      border: 1px solid var(--gold-soft);
+      color: var(--blush);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 20px;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.2s;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 35px rgba(243, 207, 139, 0.35);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.45s;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.7s;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, var(--gold), #e5a98b);
+      color: #14101d;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(243, 207, 139, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero .cta-btn {
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.95s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 38px rgba(243, 207, 139, 0.42);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 110px;
+    }
+
+    .section-header { text-align: center; margin-bottom: 44px; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .section-header p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 34px;
+      margin-bottom: 84px;
+    }
+
+    .polaroid {
+      background: #fdf9f3;
+      color: #1b1824;
+      padding: 14px 14px 22px;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transform: rotate(var(--tilt, 0deg)) translateY(28px);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, box-shadow 0.3s ease;
+    }
+    .polaroid.visible { opacity: 1; transform: rotate(var(--tilt, 0deg)) translateY(0); }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.015);
+      box-shadow: 0 24px 55px rgba(243, 207, 139, 0.24);
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 3px;
+      background: linear-gradient(145deg, #241f38, #12101d);
+      position: relative;
+    }
+    .polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .fallback-card {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      color: var(--gold);
+      border: 1px dashed rgba(243, 207, 139, 0.45);
+      font-family: 'Playfair Display', serif;
+    }
+    .fallback-card span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--blush);
+      margin-top: 6px;
+    }
+
+    .polaroid-date {
+      margin-top: 12px;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7c6b63;
+      font-weight: 600;
+    }
+    .polaroid-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.48rem;
+      color: #241d29;
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+    .polaroid-hint { margin-top: 8px; font-size: 0.78rem; color: #8d7f7a; }
+
+    .reminders-box {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 36px 26px;
+      text-align: center;
+      margin-bottom: 84px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(247, 198, 208, 0.14);
+      border: 1px solid rgba(247, 198, 208, 0.3);
+      color: var(--blush);
+    }
+
+    .reminder-quote {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      color: var(--gold);
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 22px;
+      max-width: 720px;
+    }
+
+    .letter-section {
+      background: linear-gradient(160deg, rgba(251, 245, 236, 0.11), rgba(247, 198, 208, 0.05));
+      border: 1px solid var(--gold-soft);
+      border-radius: 28px;
+      padding: clamp(28px, 6vw, 62px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .letter-section.visible { opacity: 1; transform: translateY(0); }
+
+    .seal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, #ffd89b, #b86b77);
+      color: #1c1018;
+      font-size: 1.4rem;
+      box-shadow: 0 0 28px rgba(243, 207, 139, 0.35);
+    }
+
+    .letter-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.9rem, 5vw, 2.9rem);
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .letter-body p { margin-bottom: 18px; font-size: clamp(1rem, 2.1vw, 1.12rem); }
+    .letter-sign {
+      margin-top: 28px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--blush);
+    }
+    .finale-wrap { text-align: center; margin-top: 34px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 15, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #141729;
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--cream);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-card img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .modal-date {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 6px;
+    }
+    .modal-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .modal-letter { color: var(--cream); font-size: 1rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <audio id="bgMusic" src="barbaad.mp3.mp3" loop preload="none"></audio>
+  <button class="music-btn" id="musicBtn" type="button">Play "Barbaad" ♪</button>
+  <div class="toast" id="toast">Couldn't play barbaad.mp3.mp3 right now.</div>
+
+  <header class="hero">
+    <div class="eyebrow">Since August 19 • Welcome 2027</div>
+    <h1>Happy New Year, Nabu</h1>
+    <p class="hero-sub">
+      A little look back at us—every hug, every chaos moment, and every reason I'm grateful for you—before we step into 2027.
+    </p>
+    <button class="cta-btn" id="openMemoriesBtn" type="button">Open Our Memories</button>
+  </header>
+
+  <main id="memories">
+    <div class="section-header">
+      <h2>Our Polaroid Scrapbook</h2>
+      <p>Tap any photo to read the hidden note behind it.</p>
+    </div>
+
+    <section class="polaroid-grid" id="polaroidGrid"></section>
+
+    <section class="reminders-box">
+      <div class="pill-row">
+        <span class="pill">You &amp; Me</span>
+        <span class="pill">My Safe Place</span>
+        <span class="pill">Brown Eyes</span>
+        <span class="pill">Always</span>
+      </div>
+      <div class="section-header" style="margin-bottom: 10px;">
+        <h2>Little Notes for Nabu</h2>
+        <p>Whenever you need a reminder of how much I love you.</p>
+      </div>
+      <div class="reminder-quote" id="reminderQuote"></div>
+      <button class="cta-btn" id="nextReminderBtn" type="button">Next Little Note</button>
+    </section>
+
+    <section class="letter-section" id="finalLetter">
+      <div class="seal">♥</div>
+      <h2 class="letter-title">to my naiba, my favourite girl, happy new year.</h2>
+      <div class="letter-body">
+        <p>i genuinely don't even know where to start because there's so much i want to tell you. first of all, happy new year my love. i hope this year brings you everything you've ever wished for, everything you've been praying for and so much happiness that you forget what it feels like to be sad. i hope you grow, achieve everything you want, become even more confident in yourself and have countless reasons to smile. and selfishly, i hope i get to be beside you through all of it.</p>
+
+        <p>looking back at everything we've experienced together, i know our relationship hasn't been perfect. we've had beautiful moments, stupid little arguments, misunderstandings, difficult conversations, days where everything felt right and days where things felt like they couldn't be any worse. but through all of that, one thing hasn't changed for me. i still want you. i still want us. i still want to figure things out with you, grow with you and experience everything that comes with loving someone.</p>
+
+        <p>i also want to acknowledge something. i know i've hurt you, and i know it hasn't always been just one mistake that you've had to deal with. there have been times when my actions have made you question me, my intentions and whether i'm actually trying to change. i've made mistakes, i've been dishonest about things i should've been honest about, i've gotten defensive when you needed me to understand you, and there have been moments where i've failed to give you the reassurance and concern you deserved.</p>
+
+        <p>i know that sometimes i have so much going on in my head but fail to actually communicate any of it to you. i get quiet, shut down or keep things to myself because i don't know how to approach certain situations. but i understand that regardless of what's happening inside my head, you can't expect me to care if i don't show you that i do. you shouldn't have to guess whether i'm concerned, whether i understand you or whether i care about how something makes you feel.</p>
+
+        <p>i know you've told me that my mistakes build up and that it's tiring when the same things keep happening. i don't want to dismiss that or make you feel like you're wrong for remembering things that hurt you. i understand that just because something happened in the past doesn't mean it automatically stops affecting you today. i wish i had understood certain things earlier, but i can't change how i handled those situations. what i can do is take responsibility for them and make sure my actions going forward actually reflect the person i keep telling you i want to become.</p>
+
+        <p>i don't expect you to suddenly forget everything or trust me overnight. i don't expect one letter, one apology or one reassuring message to fix everything. i know i've said things before and sometimes my actions haven't matched those words. but i genuinely want this year to be different. not because it's a new year and people make resolutions, but because i don't want to keep repeating things that hurt the person i love. i want to become someone you can feel comfortable communicating with, someone you don't have to constantly question and someone who makes you feel heard rather than misunderstood.</p>
+
+        <p>i also want you to know that you don't have to be happy all the time around me. you don't have to hide when you're upset, pretend something doesn't hurt or feel like you need to be okay just because we're together. i want to understand you even when you're hard to get, and i want us to learn how to talk without making each other feel like we're against one another. i don't want every disagreement to become a battle of who's more hurt. i want us to be able to sit down, listen to each other and remember that we're on the same side.</p>
+
+        <p>and naiba, please don't ever think that your appearance or the little things you feel insecure about could make me see you any differently. your acne, scars, dark circles, bad hair days, sleepy face or whatever else you find imperfect about yourself don't take away even a little bit of your beauty. you're beautiful when you're dressed up and when you've just woken up, when you're smiling and when you're being the biggest grumpy little person ever. i wish you could see yourself through my eyes sometimes because you'd understand just how much i adore you. you don't need to look perfect to be loved, and you never have to earn my affection by looking a certain way.</p>
+
+        <p>i love all the little things about you too. your overthinking, your random moods, your stubbornness, your cute little reactions, the way you get annoyed, the way you talk about things you love and even the way you sometimes make me want to pull my hair out. i love hearing about your day, knowing what's going on in your head, hearing about milo and aiko and all the random things you have to tell me. i want to know about the smallest parts of your day, not just the big things. i want to be someone you naturally turn to when something exciting happens, when you're upset, when you need comfort or when you simply have nothing better to do.</p>
+
+        <p>i hope this year i get to make you feel loved in all the ways you deserve. through reassurance, affection, appreciation, patience and consistency. i want to make you feel wanted without you having to ask, appreciated without you having to remind me and loved without having to question it. i want to show you off, be proud of you, celebrate your achievements and remind you how special you are even on the most ordinary days.</p>
+
+        <p>i also want to be better at expressing when something hurts me. i don't want to keep shutting down and letting things pile up until i eventually struggle to explain myself. i want to learn to speak up instead of pulling away, and i want both of us to feel safe enough to be honest without immediately getting defensive. i know changing habits takes time, but i promise i'll actually work on it rather than using that as an excuse to stay the same.</p>
+
+        <p>i don't want us to spend another year keeping score of each other's mistakes. i want us to learn from them. i want us to have more random conversations, more laughs, more late-night talks, more stupid jokes, more pictures, more memories and more moments where we look back and realise how much we've grown together. i want to experience the ordinary things with you just as much as the extraordinary ones.</p>
+
+        <p>and please remember that you deserve happiness too. i don't want you to feel like you have to carry the responsibility of making this relationship work by yourself. i'm here too, and i want to put in the effort. i want to be someone who adds to your happiness rather than becoming another reason you have to overthink at night.</p>
+
+        <p>thank you for being a part of my life, for the affection you've given me, for the patience you've had with me and for all the moments you've made special without even realising it. thank you for the times you've reassured me, listened to me, loved me and made me feel like i had someone who genuinely mattered. even through our difficult moments, i don't want to overlook the good you've brought into my life.</p>
+
+        <p>i hope this year we get to make memories that we'll talk about years from now. i hope we get to celebrate each other's birthdays, annoy each other over the dumbest things, have countless goodnight conversations and experience so many firsts together. i hope i get to see you achieve the things you've been working towards and remind you how proud i am of you every step of the way.</p>
+
+        <p>i can't promise that i'll never make another mistake, because i'm human and i know i'll have things to learn. but i can promise that i don't want to get comfortable with hurting you. i don't want to stop trying just because things get hard. i want my love to show in how i treat you, especially when things aren't easy.</p>
+
+        <p>i want you to feel like you have a boyfriend who listens, understands, reassures and makes an effort. not just someone who knows how to write pretty paragraphs when things go wrong. i want you to see the difference in my everyday actions.</p>
+
+        <p>and lastly, i hope you never forget how loved you are. even on the days when you're upset with me, even on the days when you don't feel pretty, even on the days when you overthink everything and even on the days when you feel like nobody understands you. you are so much more than your insecurities, your mistakes or your bad days. you're my girl, and i'm so incredibly grateful that i get to love you.</p>
+
+        <p>happy new year again, my naiba. here's to another year of us, hopefully a healthier, happier and more understanding us. i want to make this year count, not just by loving you more, but by loving you better.</p>
+
+        <p>i love you so so much. please take care of yourself, eat properly, don't overwork yourself, and doctor ta EKTU dekhaiyo 😠😠😠. give milo and aiko some love from me too.</p>
+
+        <p><strong>i hope i get to keep choosing you, and i hope we keep choosing each other.</strong></p>
+
+        <div class="letter-sign">happy new year, my favourite person. ❤️</div>
+      </div>
+      <div class="finale-wrap">
+        <button class="cta-btn" id="celebrateBtn" type="button">Happy New Year! Press for a surprise</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-date" id="modalDate"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <p class="modal-letter" id="modalLetter"></p>
+    </div>
+  </div>
+
+  <script>
+    const memories = [
+      {
+        src: "photo1.jpg.JPG", tilt: "-2.2deg", date: "August 19",
+        caption: "The day we finally came back home to each other.",
+        letter: "I still remember how it felt to finally hug you again after so many days apart. Making it official that day wasn't just a fresh start—it felt like finally breathing again. Even after everything we went through before, having you right there in front of me made every single second worth it."
+      },
+      {
+        src: "photo2.jpg.JPG", tilt: "1.8deg", date: "Our Favorite Hideout",
+        caption: "Just us finding time to be together.",
+        letter: "This is still one of my absolute favorite pictures of us. I love how it turned out with the flash, and even more, I love that we made that time just for each other—going all the way to our friend's house just so we could actually hold each other and exist in our own little world for a while."
+      },
+      {
+        src: "photo3.jpg.JPG", tilt: "-1.5deg", date: "Students' Day",
+        caption: "Teaching bratty kids & taking care of my favorite teacher.",
+        letter: "First of all, we really rocked the mustache filter. Second, I'm still mad those kids gave you a sore throat and a headache that day, because I hate seeing you in pain. Getting to massage your head and take care of you afterwards made the whole hectic day worth it. (Promise I'll always have your back when you're tired or got gola betha.)"
+      },
+      {
+        src: "photo4.jpg.jpg", tilt: "2.4deg", date: "Super Cup 2026",
+        caption: "My lucky charm & our very first photobooth.",
+        letter: "You were literally the reason I made it to my first interschool final. You looked and smelled so ridiculously good that day—and honestly, I wish we could've just hugged and kissed right there in front of everyone after the match like they do in other countries. Until then, I'm keeping this photobooth strip forever."
+      },
+      {
+        src: "photo5.jpg.JPG", tilt: "-2deg", date: "Duke of Edinburgh",
+        caption: "Totally just my \"stepsister\" (sure, sir).",
+        letter: "Even though we were separated and had to act safe because Saifulla sir was suspecting us, every tiny chance we got to talk and prem made my whole trip. I'm still really sorry for rushing out of my house and forgetting your plate—and for getting you onek boka from sir because of it. Next time, I'm taking care of you properly and making sure you eat first, no matter what."
+      },
+      {
+        src: "photo6.jpg.JPG", tilt: "1.6deg", date: "Heather's Day",
+        caption: "You got my jacket, I got the best night.",
+        letter: "Hanging out at Centrepoint till it got dark, going to Chik Chik, and giving you my jacket for Heather's Day—this entire evening was honestly one of my favorite memories of the whole year. I love seeing you in black and wine red, and I love being your safe place. Just one thing: after that night, I seriously hate the idea of you riding a rickshaw alone. Please always let me know you're safe, Nabu."
+      }
+    ];
+
+    const littleNotes = [
+      "Your brown eyes literally make me want to stare at you all day without ever getting tired.",
+      "Thank you for dropping everything to comfort me whenever I'm sick, crying, or having a rough day.",
+      "When you're laughing and in your jolliest mood around me, I finally feel like I'm doing something right.",
+      "I'm not disappearing when things get hard anymore. I'm staying, talking it out, and choosing you.",
+      "Reminder: You're wanted, you're appreciated, and you're my priority—never doubt that.",
+      "One call from you and I'll pick up. And if you just need a hug, I'll come find you.",
+      "Never going to bed with a heavy heart, and always saying goodnight—that's our promise.",
+      "Still waiting for my hair to grow so we can finally film all those trends and go on all our 2027 dates."
+    ];
+
+    const grid = document.getElementById("polaroidGrid");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalImg = document.getElementById("modalImg");
+    const modalDate = document.getElementById("modalDate");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalLetter = document.getElementById("modalLetter");
+
+    memories.forEach((m, idx) => {
+      const card = document.createElement("article");
+      card.className = "polaroid";
+      card.style.setProperty("--tilt", m.tilt);
+      card.innerHTML = `
+        <div class="polaroid-frame">
+          <img src="${m.src}" alt="${m.date}" />
+        </div>
+        <div class="polaroid-date">${m.date}</div>
+        <div class="polaroid-caption">${m.caption}</div>
+        <div class="polaroid-hint">Tap to open note</div>
+      `;
+      const img = card.querySelector("img");
+      img.addEventListener("error", () => {
+        card.querySelector(".polaroid-frame").innerHTML =
+          `<div class="fallback-card">Photo ${idx + 1}<span>${m.date} • Check ${m.src}</span></div>`;
+      });
+      card.addEventListener("click", () => {
+        modalImg.src = m.src;
+        modalImg.style.display = "block";
+        modalImg.onerror = () => { modalImg.style.display = "none"; };
+        modalDate.textContent = m.date;
+        modalTitle.textContent = m.caption;
+        modalLetter.textContent = m.letter;
+        modalBackdrop.classList.add("open");
+      });
+      grid.appendChild(card);
+    });
+
+    const closeModal = () => modalBackdrop.classList.remove("open");
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".polaroid, .letter-section").forEach((el) => observer.observe(el));
+
+    let noteIdx = 0;
+    const reminderQuote = document.getElementById("reminderQuote");
+    reminderQuote.textContent = `"${littleNotes[0]}"`;
+    document.getElementById("nextReminderBtn").addEventListener("click", () => {
+      noteIdx = (noteIdx + 1) % littleNotes.length;
+      reminderQuote.textContent = `"${littleNotes[noteIdx]}"`;
+    });
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const toast = document.getElementById("toast");
+    let playing = false;
+
+    const showToast = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3200);
+    };
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        if (!playing) {
+          await bgMusic.play();
+          playing = true;
+          musicBtn.textContent = 'Pause "Barbaad" ❚❚';
+        } else {
+          bgMusic.pause();
+          playing = false;
+          musicBtn.textContent = 'Play "Barbaad" ♪';
+        }
+      } catch {
+        showToast("Couldn't play barbaad.mp3.mp3 right now.");
+      }
+    });
+
+    // Stars Canvas
+    const starCanvas = document.getElementById("starCanvas");
+    const sCtx = starCanvas.getContext("2d");
+    let stars = [];
+    const resizeStars = () => {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 95 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.7 + 0.4,
+        vy: Math.random() * 0.25 + 0.06,
+        a: Math.random()
+      }));
+    };
+    resizeStars();
+    window.addEventListener("resize", resizeStars);
+
+    const drawStars = () => {
+      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      stars.forEach((st) => {
+        st.y -= st.vy;
+        if (st.y < 0) st.y = starCanvas.height;
+        st.a += 0.015;
+        const alpha = 0.35 + 0.5 * Math.sin(st.a);
+        sCtx.fillStyle = `rgba(243, 207, 139, ${alpha})`;
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    };
+    drawStars();
+
+    // Fireworks Finale Canvas
+    const fwCanvas = document.getElementById("fireworksCanvas");
+    const fCtx = fwCanvas.getContext("2d");
+    let particles = [];
+    const resizeFw = () => {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    };
+    resizeFw();
+    window.addEventListener("resize", resizeFw);
+
+    const burst = (count = 90) => {
+      const colors = ["#f3cf8b", "#f7c6d0", "#fff4dc", "#e5a98b"];
+      const cx = window.innerWidth * (0.25 + Math.random() * 0.5);
+      const cy = window.innerHeight * (0.22 + Math.random() * 0.35);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+        const speed = Math.random() * 5 + 1.6;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: colors[i % colors.length]
+        });
+      }
+    };
+
+    document.getElementById("openMemoriesBtn").addEventListener("click", () => {
+      burst(55);
+      document.getElementById("memories").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      burst(110);
+      setTimeout(() => burst(95), 320);
+      setTimeout(() => burst(95), 640);
+    });
+
+    const drawFw = () => {
+      fCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      particles = particles.filter((p) => p.life > 0.02);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.life *= 0.965;
+        fCtx.globalAlpha = p.life;
+        fCtx.fillStyle = p.color;
+        fCtx.beginPath();
+        fCtx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        fCtx.fill();
+      });
+      fCtx.globalAlpha = 1;
+      requestAnimationFrame(drawFw);
+    };
+    drawFw();
+  </script>
+</body>
+</html>
