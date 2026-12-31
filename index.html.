@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Nabu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #090d1a;
+      --bg-mid: #16142b;
+      --gold: #f3cf8b;
+      --gold-soft: rgba(243, 207, 139, 0.35);
+      --blush: #f7c6d0;
+      --cream: #fbf5ec;
+      --text-muted: rgba(251, 245, 236, 0.78);
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1b1836 0%, var(--bg-deep) 55%, #05070f 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    #starCanvas, #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #starCanvas { z-index: 0; }
+    #fireworksCanvas { z-index: 60; }
+
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 40;
+      background: rgba(15, 19, 36, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-soft);
+      color: var(--cream);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .music-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(243, 207, 139, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 45;
+      background: rgba(20, 23, 41, 0.94);
+      border: 1px solid var(--gold-soft);
+      color: var(--blush);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 20px;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.2s;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4.6rem);
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 35px rgba(243, 207, 139, 0.35);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.45s;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.7s;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, var(--gold), #e5a98b);
+      color: #14101d;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(243, 207, 139, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero .cta-btn {
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.95s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 38px rgba(243, 207, 139, 0.42);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 110px;
+    }
+
+    .section-header { text-align: center; margin-bottom: 44px; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .section-header p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 34px;
+      margin-bottom: 84px;
+    }
+
+    .polaroid {
+      background: #fdf9f3;
+      color: #1b1824;
+      padding: 14px 14px 22px;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transform: rotate(var(--tilt, 0deg)) translateY(28px);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, box-shadow 0.3s ease;
+    }
+    .polaroid.visible { opacity: 1; transform: rotate(var(--tilt, 0deg)) translateY(0); }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.015);
+      box-shadow: 0 24px 55px rgba(243, 207, 139, 0.24);
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 3px;
+      background: linear-gradient(145deg, #241f38, #12101d);
+      position: relative;
+    }
+    .polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .fallback-card {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      color: var(--gold);
+      border: 1px dashed rgba(243, 207, 139, 0.45);
+      font-family: 'Playfair Display', serif;
+    }
+    .fallback-card span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--blush);
+      margin-top: 6px;
+    }
+
+    .polaroid-date {
+      margin-top: 12px;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7c6b63;
+      font-weight: 600;
+    }
+    .polaroid-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.48rem;
+      color: #241d29;
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+    .polaroid-hint { margin-top: 8px; font-size: 0.78rem; color: #8d7f7a; }
+
+    .reminders-box {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 36px 26px;
+      text-align: center;
+      margin-bottom: 84px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(247, 198, 208, 0.14);
+      border: 1px solid rgba(247, 198, 208, 0.3);
+      color: var(--blush);
+    }
+
+    .reminder-quote {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      color: var(--gold);
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 22px;
+      max-width: 720px;
+    }
+
+    .letter-section {
+      background: linear-gradient(160deg, rgba(251, 245, 236, 0.11), rgba(247, 198, 208, 0.05));
+      border: 1px solid var(--gold-soft);
+      border-radius: 28px;
+      padding: clamp(28px, 6vw, 62px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .letter-section.visible { opacity: 1; transform: translateY(0); }
+
+    .seal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, #ffd89b, #b86b77);
+      color: #1c1018;
+      font-size: 1.4rem;
+      box-shadow: 0 0 28px rgba(243, 207, 139, 0.35);
+    }
+
+    .letter-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .letter-body p { margin-bottom: 18px; font-size: clamp(1rem, 2.1vw, 1.12rem); }
+    .letter-sign {
+      margin-top: 28px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--blush);
+    }
+    .finale-wrap { text-align: center; margin-top: 34px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 15, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #141729;
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--cream);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-card img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .modal-date {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 6px;
+    }
+    .modal-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .modal-letter { color: var(--cream); font-size: 1rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- EDIT HERE: Put barbaad.mp3 in the same folder or paste a direct MP3 URL -->
+  <audio id="bgMusic" src="barbaad.mp3" loop preload="none"></audio>
+  <button class="music-btn" id="musicBtn" type="button">Play "Barbaad" ♪</button>
+  <div class="toast" id="toast">Add barbaad.mp3 next to index.html to play the track.</div>
+
+  <header class="hero">
+    <div class="eyebrow">Since August 19 • Welcome 2027</div>
+    <h1>Happy New Year, Nabu</h1>
+    <p class="hero-sub">
+      A little look back at us—every hug, every chaos moment, and every reason I'm grateful for you—before we step into 2027.
+    </p>
+    <button class="cta-btn" id="openMemoriesBtn" type="button">Open Our Memories</button>
+  </header>
+
+  <main id="memories">
+    <div class="section-header">
+      <h2>Our Polaroid Scrapbook</h2>
+      <p>Tap any photo to read the hidden note behind it.</p>
+    </div>
+
+    <section class="polaroid-grid" id="polaroidGrid"></section>
+
+    <section class="reminders-box">
+      <div class="pill-row">
+        <span class="pill">You &amp; Me</span>
+        <span class="pill">My Safe Place</span>
+        <span class="pill">Brown Eyes</span>
+        <span class="pill">Always</span>
+      </div>
+      <div class="section-header" style="margin-bottom: 10px;">
+        <h2>Little Notes for Nabu</h2>
+        <p>Whenever you need a reminder of how much I love you.</p>
+      </div>
+      <div class="reminder-quote" id="reminderQuote"></div>
+      <button class="cta-btn" id="nextReminderBtn" type="button">Next Little Note</button>
+    </section>
+
+    <section class="letter-section" id="finalLetter">
+      <div class="seal">♥</div>
+      <h2 class="letter-title">My dearest Nabu,</h2>
+      <div class="letter-body">
+        <p>Happy New Year, baby. As we step into 2027, I just wanted to sit down and tell you how genuinely, deeply grateful I am to have you in my life.</p>
+        <p>We haven't had an easy road. Getting back together after two years, going through hurt, and dealing with all those on-and-off moments where I used to run away from hard conversations—I know I wasn't always the partner you deserved. For a long time, I honestly misjudged just how much you really loved me. The fact that you still gave me another chance, even when you didn't have to, is something I will never take for granted.</p>
+        <p>This year, love finally won over fear for me. I want to be the guy who actually stays when things get tough, who comforts you before trying to explain, who reassures you whenever you start overthinking, and who never lets you go to sleep with a heavy heart. Thank you for being the most caring person I know—for always dropping everything when I'm sick or down, for having the prettiest brown eyes in the world, and for making me feel so safe and happy just by laughing next to me.</p>
+        <p>In 2027, I can't wait to keep our promises, take you out more (with fuchka, momos, cheesecake, and Mojo ready), and finally check off every single wish, date, and trend we've planned—right after my hair grows out.</p>
+        <p>Thank you for choosing me, Naiba. I love you more than I'll ever be able to put into a website.</p>
+        <div class="letter-sign">Forever yours,<br />Tahsan</div>
+      </div>
+      <div class="finale-wrap">
+        <button class="cta-btn" id="celebrateBtn" type="button">Happy New Year! Press for a surprise</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-date" id="modalDate"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <p class="modal-letter" id="modalLetter"></p>
+    </div>
+  </div>
+
+  <script>
+    // EDIT HERE: Drop photo1.jpg through photo6.jpg in the same folder as index.html
+    const memories = [
+      {
+        src: "photo1.jpg", tilt: "-2.2deg", date: "August 19",
+        caption: "The day we finally came back home to each other.",
+        letter: "I still remember how it felt to finally hug you again after so many days apart. Making it official that day wasn't just a fresh start—it felt like finally breathing again. Even after everything we went through before, having you right there in front of me made every single second worth it."
+      },
+      {
+        src: "photo2.jpg", tilt: "1.8deg", date: "Our Favorite Hideout",
+        caption: "Just us finding time to be together.",
+        letter: "This is still one of my absolute favorite pictures of us. I love how it turned out with the flash, and even more, I love that we made that time just for each other—going all the way to our friend's house just so we could actually hold each other and exist in our own little world for a while."
+      },
+      {
+        src: "photo3.jpg", tilt: "-1.5deg", date: "Students' Day",
+        caption: "Teaching bratty kids & taking care of my favorite teacher.",
+        letter: "First of all, we really rocked the mustache filter. Second, I'm still mad those kids gave you a sore throat and a headache that day, because I hate seeing you in pain. Getting to massage your head and take care of you afterwards made the whole hectic day worth it. (Promise I'll always have your back when you're tired or got gola betha.)"
+      },
+      {
+        src: "photo4.jpg", tilt: "2.4deg", date: "Super Cup 2026",
+        caption: "My lucky charm & our very first photobooth.",
+        letter: "You were literally the reason I made it to my first interschool final. You looked and smelled so ridiculously good that day—and honestly, I wish we could've just hugged and kissed right there in front of everyone after the match like they do in other countries. Until then, I'm keeping this photobooth strip forever."
+      },
+      {
+        src: "photo5.jpg", tilt: "-2deg", date: "Duke of Edinburgh",
+        caption: "Totally just my \"stepsister\" (sure, sir).",
+        letter: "Even though we were separated and had to act safe because Saifulla sir was suspecting us, every tiny chance we got to talk and prem made my whole trip. I'm still really sorry for rushing out of my house and forgetting your plate—and for getting you onek boka from sir because of it. Next time, I'm taking care of you properly and making sure you eat first, no matter what."
+      },
+      {
+        src: "photo6.jpg", tilt: "1.6deg", date: "Heather's Day",
+        caption: "You got my jacket, I got the best night.",
+        letter: "Hanging out at Centrepoint till it got dark, going to Chik Chik, and giving you my jacket for Heather's Day—this entire evening was honestly one of my favorite memories of the whole year. I love seeing you in black and wine red, and I love being your safe place. Just one thing: after that night, I seriously hate the idea of you riding a rickshaw alone. Please always let me know you're safe, Nabu."
+      }
+    ];
+
+    const littleNotes = [
+      "Your brown eyes literally make me want to stare at you all day without ever getting tired.",
+      "Thank you for dropping everything to comfort me whenever I'm sick, crying, or having a rough day.",
+      "When you're laughing and in your jolliest mood around me, I finally feel like I'm doing something right.",
+      "I'm not disappearing when things get hard anymore. I'm staying, talking it out, and choosing you.",
+      "Reminder: You're wanted, you're appreciated, and you're my priority—never doubt that.",
+      "One call from you and I'll pick up. And if you just need a hug, I'll come find you.",
+      "Never going to bed with a heavy heart, and always saying goodnight—that's our promise.",
+      "Still waiting for my hair to grow so we can finally film all those trends and go on all our 2027 dates."
+    ];
+
+    const grid = document.getElementById("polaroidGrid");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalImg = document.getElementById("modalImg");
+    const modalDate = document.getElementById("modalDate");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalLetter = document.getElementById("modalLetter");
+
+    memories.forEach((m, idx) => {
+      const card = document.createElement("article");
+      card.className = "polaroid";
+      card.style.setProperty("--tilt", m.tilt);
+      card.innerHTML = `
+        <div class="polaroid-frame">
+          <img src="${m.src}" alt="${m.date}" />
+        </div>
+        <div class="polaroid-date">${m.date}</div>
+        <div class="polaroid-caption">${m.caption}</div>
+        <div class="polaroid-hint">Tap to open note</div>
+      `;
+      const img = card.querySelector("img");
+      img.addEventListener("error", () => {
+        card.querySelector(".polaroid-frame").innerHTML =
+          `<div class="fallback-card">Photo ${idx + 1}<span>${m.date} • Drop ${m.src} in folder</span></div>`;
+      });
+      card.addEventListener("click", () => {
+        modalImg.src = m.src;
+        modalImg.style.display = "block";
+        modalImg.onerror = () => { modalImg.style.display = "none"; };
+        modalDate.textContent = m.date;
+        modalTitle.textContent = m.caption;
+        modalLetter.textContent = m.letter;
+        modalBackdrop.classList.add("open");
+      });
+      grid.appendChild(card);
+    });
+
+    document.getElementById("modalClose").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".polaroid, .letter-section").forEach((el) => observer.observe(el));
+
+    let noteIdx = 0;
+    const reminderQuote = document.getElementById("reminderQuote");
+    reminderQuote.textContent = `"${littleNotes[0]}"`;
+    document.getElementById("nextReminderBtn").addEventListener("click", () => {
+      noteIdx = (noteIdx + 1) % littleNotes.length;
+      reminderQuote.textContent = `"${littleNotes[noteIdx]}"`;
+    });
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const toast = document.getElementById("toast");
+    let playing = false;
+
+    const showToast = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3200);
+    };
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        if (!playing) {
+          await bgMusic.play();
+          playing = true;
+          musicBtn.textContent = 'Pause "Barbaad" ❚❚';
+        } else {
+          bgMusic.pause();
+          playing = false;
+          musicBtn.textContent = 'Play "Barbaad" ♪';
+        }
+      } catch {
+        showToast("Add barbaad.mp3 next to index.html to play the track.");
+      }
+    });
+
+    // Stars Canvas
+    const starCanvas = document.getElementById("starCanvas");
+    const sCtx = starCanvas.getContext("2d");
+    let stars = [];
+    const resizeStars = () => {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 95 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.7 + 0.4,
+        vy: Math.random() * 0.25 + 0.06,
+        a: Math.random()
+      }));
+    };
+    resizeStars();
+    window.addEventListener("resize", resizeStars);
+
+    const drawStars = () => {
+      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      stars.forEach((st) => {
+        st.y -= st.vy;
+        if (st.y < 0) st.y = starCanvas.height;
+        st.a += 0.015;
+        const alpha = 0.35 + 0.5 * Math.sin(st.a);
+        sCtx.fillStyle = `rgba(243, 207, 139, ${alpha})`;
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    };
+    drawStars();
+
+    // Fireworks Finale Canvas
+    const fwCanvas = document.getElementById("fireworksCanvas");
+    const fCtx = fwCanvas.getContext("2d");
+    let particles = [];
+    const resizeFw = () => {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    };
+    resizeFw();
+    window.addEventListener("resize", resizeFw);
+
+    const burst = (count = 90) => {
+      const colors = ["#f3cf8b", "#f7c6d0", "#fff4dc", "#e5a98b"];
+      const cx = window.innerWidth * (0.25 + Math.random() * 0.5);
+      const cy = window.innerHeight * (0.22 + Math.random() * 0.35);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+        const speed = Math.random() * 5 + 1.6;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: colors[i % colors.length]
+        });
+      }
+    };
+
+    document.getElementById("openMemoriesBtn").addEventListener("click", () => {
+      burst(55);
+      document.getElementById("memories").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      burst(110);
+      setTimeout(() => burst(95), 320);
+      setTimeout(() => burst(95), 640);
+    });
+
+    const drawFw = () => {
+      fCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      particles = particles.filter((p) => p.life > 0.02);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.life *= 0.965;
+        fCtx.globalAlpha = p.life;
+        fCtx.fillStyle = p.color;
+        fCtx.beginPath();
+        fCtx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        fCtx.fill();
+      });
+      fCtx.globalAlpha = 1;
+      requestAnimationFrame(drawFw);
+    };
+    drawFw();
+  </script>
+</body>
+</html>
